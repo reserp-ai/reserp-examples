@@ -13,7 +13,7 @@ class FakeResponse:
 
 
 class SearchGoogleTest(unittest.TestCase):
-    def test_defaults_to_one_url_index_request_and_native_response(self) -> None:
+    def test_defaults_to_one_search_request_and_native_response(self) -> None:
         expected_response = FakeResponse()
         requests = []
 
@@ -31,7 +31,7 @@ class SearchGoogleTest(unittest.TestCase):
         self.assertEqual(len(requests), 1)
         self.assertEqual(
             requests[0].full_url,
-            "https://api.reserp.ai/v2/serp/urls",
+            "https://api.reserp.ai/v2/serp/search",
         )
         self.assertEqual(requests[0].method, "POST")
         self.assertEqual(
@@ -65,7 +65,7 @@ class SearchGoogleTest(unittest.TestCase):
             nonlocal calls
             calls += 1
 
-        with self.assertRaisesRegex(ValueError, "urls.*structured"):
+        with self.assertRaisesRegex(ValueError, "search.*structured"):
             search_google(
                 url="https://www.google.com/search?q=test",
                 api_key="test-key",

@@ -3,8 +3,8 @@ import test from 'node:test';
 
 import { searchGoogle } from './search.mjs';
 
-test('defaults to one URL-index request and returns the native response', async () => {
-  const expectedResponse = new Response(JSON.stringify({ ok: true, urls: [] }), {
+test('defaults to one Search request and returns the native response', async () => {
+  const expectedResponse = new Response(JSON.stringify({ ok: true, results: [] }), {
     status: 200,
     headers: { 'Content-Type': 'application/json' },
   });
@@ -22,7 +22,7 @@ test('defaults to one URL-index request and returns the native response', async 
 
   assert.equal(response, expectedResponse);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0][0], 'https://api.reserp.ai/v2/serp/urls');
+  assert.equal(calls[0][0], 'https://api.reserp.ai/v2/serp/search');
   assert.deepEqual(calls[0][1], {
     method: 'POST',
     headers: {
@@ -38,8 +38,7 @@ test('defaults to one URL-index request and returns the native response', async 
 test('can select the structured v2 response', async () => {
   const expectedResponse = new Response(JSON.stringify({
     ok: true,
-    schema_version: '2.0',
-    results: { organic: [] },
+    blocks: [],
   }));
   const calls = [];
 
@@ -67,7 +66,7 @@ test('rejects an unknown response shape before making a request', () => {
       responseShape: 'unknown',
       fetchImpl: () => { calls += 1; },
     }),
-    /responseShape must be urls or structured/,
+    /responseShape must be search or structured/,
   );
   assert.equal(calls, 0);
 });

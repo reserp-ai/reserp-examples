@@ -4,10 +4,10 @@ Minimal examples for calling the [Reserp Google Search API](https://reserp.ai/) 
 
 Reserp v2 accepts a complete Google Search URL and offers two response shapes:
 
-- [`POST /v2/serp/urls`](https://reserp.ai/docs/urls) returns a flat, page-ordered, deduplicated URL-and-text index.
-- [`POST /v2/serp/structured`](https://reserp.ai/docs/structured) returns typed result families, page features, and explicit positions.
+- [`POST /v2/serp/search`](https://reserp.ai/docs/search) returns flat, page-ordered, deduplicated entries in `results[]`.
+- [`POST /v2/serp/structured`](https://reserp.ai/docs/structured) returns typed, page-ordered SERP blocks in `blocks[]`.
 
-The examples default to the URL index. Pass `structured` as the optional second command-line argument for structured results. The [canonical OpenAPI definition](https://reserp.ai/openapi.json) documents both contracts.
+The examples default to Search. Pass `structured` as the optional second command-line argument for structured results. The [canonical OpenAPI definition](https://reserp.ai/openapi.json) documents both contracts.
 
 ## Design
 
@@ -61,11 +61,11 @@ The exported `search_google` function returns the native response object unchang
 
 ## Pagination
 
-Successful responses include `pagination.next_url`. Send that value back as the next request body's `url`; do not derive an offset from `urls.length` or a structured result-family length.
+Successful responses include `pagination.next_url`. Send that value back as the next request body's `url`; do not derive an offset from `results.length`, `blocks.length`, or a block's item count.
 
 ## Migrating from v1
 
-The v2 URL index replaces the v1 recursive `results[]` tree with flat `urls[]`. It also renames `url` to `request.url`, `finalUrl` to `page.url`, `pagination.nextUrl` to `pagination.next_url`, and `billingSource` to `billing_source`. Ranking workflows should use the structured endpoint and consume the appropriate typed result family.
+The stable v2 Search response uses a flat `results[]` array. It also renames v1's `url` to `request.url`, `finalUrl` to `page.url`, `pagination.nextUrl` to `pagination.next_url`, and `billingSource` to `billing_source`. Ranking workflows should use the structured endpoint and consume page-ordered `blocks[]`.
 
 ## License
 
