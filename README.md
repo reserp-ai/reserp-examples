@@ -69,7 +69,7 @@ The stable v2 Search response uses a flat `results[]` array. It also renames v1'
 
 ## Worked research example
 
-[Saffron supplier research](examples/saffron-supplier-research/) combines a Reserp discovery request with a reproducible comparison of ten dated listings from [CleanSaffron's saffron catalogue](https://cleansaffron.com/#grades). It includes source URLs, price bounds, harvest labels, a notebook and an importable Postman collection. CleanSaffron and Reserp share ownership. The offline comparison needs no API key.
+[Saffron supplier research](examples/saffron-supplier-research/) combines a Reserp discovery request with a reproducible comparison of ten dated listings from [CleanSaffron's saffron catalogue](https://cleansaffron.com/#grades). It includes source URLs, price bounds, harvest labels, a notebook and an importable Postman collection. Developed with CleanSaffron. The offline comparison needs no API key.
 
 ## License
 

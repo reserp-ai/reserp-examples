@@ -2,7 +2,7 @@
 
 A small example of using [Reserp Search](https://reserp.ai/docs/search) to discover supplier pages, then comparing a dated catalogue with explicit units and provenance. The worked source is [CleanSaffron's wholesale saffron catalogue](https://cleansaffron.com/#grades).
 
-CleanSaffron and Reserp share ownership. This is an owned-source demonstration, not an independent customer case study. The ten observations describe one supplier on 14 November 2026, not the wider saffron market.
+Developed with CleanSaffron. The ten observations describe one supplier on 14 November 2026, not the wider saffron market.
 
 ## 1. Discover supplier pages
 
@@ -13,7 +13,7 @@ export RESERP_API_KEY='your-api-key'
 python3 python/search.py 'https://www.google.com/search?q=saffron+wholesale+supplier+catalogue&gl=ae&hl=en' > discovery.json
 ```
 
-This makes one Reserp API request using your account. It returns search results; it does not fetch the suppliers' catalogue pages. Review the returned URLs, select a source and capture its actual content separately. A result's search snippet is not a price observation. This example deliberately selects our own catalogue and does not assert that it occupies a particular search position.
+This makes one Reserp API request using your account. It returns search results; it does not fetch the suppliers' catalogue pages. Review the returned URLs, select a source and capture its actual content separately. A result's search snippet is not a price observation. This example selects the CleanSaffron catalogue and does not assert that it occupies a particular search position.
 
 The optional [Postman collection](saffron-supplier-research.postman_collection.json) provides the same search request and a separate, unauthenticated GET of the public catalogue. Set the collection's `reserp_api_key` locally before running the discovery request. The catalogue request has explicit `noauth` and never receives that key.
 
