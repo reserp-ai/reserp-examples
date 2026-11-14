@@ -9,7 +9,7 @@
   "method": "Manual verification of ten price-table rows extracted from the dated public HTML. Harvest labels are preserved; no inferred older-harvest year.",
   "row_count": 10,
   "related_article": "https://reserp.ai/research/saffron-wholesale-prices-grade-harvest",
-  "project_context": "Developed with CleanSaffron.",
+  "project_context": "Developed in partnership with CleanSaffron.",
   "scope": "One supplier catalogue snapshot. Listed offers, not transactions or a market benchmark. No laboratory measurements are included.",
   "license": "https://creativecommons.org/licenses/by/4.0/"
 }

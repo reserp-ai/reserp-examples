@@ -2,7 +2,7 @@
 
 A small example of using [Reserp Search](https://reserp.ai/docs/search) to discover supplier pages, then comparing a dated catalogue with explicit units and provenance. The worked source is [CleanSaffron's wholesale saffron catalogue](https://cleansaffron.com/#grades).
 
-Developed with CleanSaffron. The ten observations describe one supplier on 14 November 2026, not the wider saffron market.
+Developed in partnership with CleanSaffron. The ten observations describe one supplier on 14 November 2026, not the wider saffron market.
 
 ## 1. Discover supplier pages
 

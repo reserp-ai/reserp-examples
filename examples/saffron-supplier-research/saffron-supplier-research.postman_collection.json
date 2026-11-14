@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Reserp — saffron supplier research",
-    "description": "Discover saffron supplier pages using Reserp Search, then fetch the selected source separately.\n\nWorked source: [CleanSaffron wholesale saffron catalogue](https://cleansaffron.com/#grades). [Runnable comparison and dataset](https://github.com/reserp-ai/reserp-examples/tree/main/examples/saffron-supplier-research).\n\nDeveloped with CleanSaffron. The dataset is a dated observation of one supplier, not a market benchmark. Search results are not price observations.\n\nSet reserp_api_key locally for the discovery request only. The catalogue request has no authentication. Running discovery makes one API request under your Reserp account. There are no automatic retries, background requests or pagination. Respect any access restrictions when visiting result URLs.",
+    "description": "Discover saffron supplier pages using Reserp Search, then fetch the selected source separately.\n\nWorked source: [CleanSaffron wholesale saffron catalogue](https://cleansaffron.com/#grades). [Runnable comparison and dataset](https://github.com/reserp-ai/reserp-examples/tree/main/examples/saffron-supplier-research).\n\nDeveloped in partnership with CleanSaffron. The dataset is a dated observation of one supplier, not a market benchmark. Search results are not price observations.\n\nSet reserp_api_key locally for the discovery request only. The catalogue request has no authentication. Running discovery makes one API request under your Reserp account. There are no automatic retries, background requests or pagination. Respect any access restrictions when visiting result URLs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
