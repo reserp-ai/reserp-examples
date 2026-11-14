@@ -42,7 +42,7 @@
           }
         },
         "url": "https://api.reserp.ai/v2/serp/search",
-        "description": "One search request. Review results[] and retain the returned URLs as discovery evidence. The next request is a deliberately selected owned example, not an automatically selected or guaranteed ranked result."
+        "description": "One search request. Review results[] and retain the returned URLs as discovery evidence. The next request is a deliberately selected example, not an automatically selected or guaranteed ranked result."
       },
       "event": [
         {
