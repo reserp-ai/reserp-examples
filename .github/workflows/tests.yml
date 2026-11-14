@@ -20,4 +20,5 @@ jobs:
           python-version: "3.10"
       - run: node --test node/search.test.mjs
       - run: python -m unittest discover -s python -p "test_*.py" -v
+      - run: python -m unittest discover -s examples/saffron-supplier-research -p "test_*.py" -v
       - run: bash -n curl/search.sh

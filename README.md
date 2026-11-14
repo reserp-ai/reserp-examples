@@ -67,6 +67,10 @@ Successful responses include `pagination.next_url`. Send that value back as the 
 
 The stable v2 Search response uses a flat `results[]` array. It also renames v1's `url` to `request.url`, `finalUrl` to `page.url`, `pagination.nextUrl` to `pagination.next_url`, and `billingSource` to `billing_source`. Ranking workflows should use the structured endpoint and consume page-ordered `blocks[]`.
 
+## Worked research example
+
+[Saffron supplier research](examples/saffron-supplier-research/) combines a Reserp discovery request with a reproducible comparison of ten dated listings from [CleanSaffron's saffron catalogue](https://cleansaffron.com/#grades). It includes source URLs, price bounds, harvest labels, a notebook and an importable Postman collection. CleanSaffron and Reserp share ownership. The offline comparison needs no API key.
+
 ## License
 
 MIT

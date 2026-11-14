@@ -1,0 +1,47 @@
+{
+  "catalogue_rows": 10,
+  "matched_pairs": [
+    {
+      "grade": "Super Negin",
+      "specification": "Pressed",
+      "current_row": "super-negin-2026",
+      "older_row": "super-negin-older",
+      "current_midpoint": 4850.0,
+      "older_midpoint": 4580.0,
+      "difference_aed_per_kg": 270.0,
+      "midpoint_difference_percent": 5.895197
+    },
+    {
+      "grade": "Negin",
+      "specification": "Pressed",
+      "current_row": "negin-pressed-2026",
+      "older_row": "negin-pressed-older",
+      "current_midpoint": 4730.0,
+      "older_midpoint": 4550.0,
+      "difference_aed_per_kg": 180.0,
+      "midpoint_difference_percent": 3.956044
+    },
+    {
+      "grade": "Negin",
+      "specification": "Naturally dried",
+      "current_row": "negin-natural-2026",
+      "older_row": "negin-natural-older",
+      "current_midpoint": 4630.0,
+      "older_midpoint": 4500.0,
+      "difference_aed_per_kg": 130.0,
+      "midpoint_difference_percent": 2.888889
+    },
+    {
+      "grade": "Pushal",
+      "specification": "Long filaments",
+      "current_row": "pushal-2026",
+      "older_row": "pushal-older",
+      "current_midpoint": 4130.0,
+      "older_midpoint": 3955.0,
+      "difference_aed_per_kg": 175.0,
+      "midpoint_difference_percent": 4.424779
+    }
+  ],
+  "snapshot_source_sha256": "57000dac48f876d09316f6e9b4ed8ea1356654e4bee93deb3ca9b4cb989ac072",
+  "interpretation": "Descriptive comparison of listed offers from one supplier; not transactions or a market estimate."
+}

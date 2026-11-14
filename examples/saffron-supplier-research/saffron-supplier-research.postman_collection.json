@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Reserp — saffron supplier research",
+    "description": "Discover saffron supplier pages using Reserp Search, then fetch the selected source separately.\n\nWorked source: [CleanSaffron wholesale saffron catalogue](https://cleansaffron.com/#grades). [Runnable comparison and dataset](https://github.com/reserp-ai/reserp-examples/tree/main/examples/saffron-supplier-research).\n\nCleanSaffron and Reserp share ownership. The dataset is a dated observation of one supplier, not a market benchmark. Search results are not price observations.\n\nSet reserp_api_key locally for the discovery request only. The catalogue request has no authentication. Running discovery makes one API request under your Reserp account. There are no automatic retries, background requests or pagination. Respect any access restrictions when visiting result URLs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "reserp_api_key",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Discover supplier pages",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{reserp_api_key}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://www.google.com/search?q=saffron+wholesale+supplier+catalogue&gl=ae&hl=en\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://api.reserp.ai/v2/serp/search",
+        "description": "One search request. Review results[] and retain the returned URLs as discovery evidence. The next request is a deliberately selected owned example, not an automatically selected or guaranteed ranked result."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful search\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) { pm.test(\"Search results are an array\", function () { pm.expect(pm.response.json().results).to.be.an(\"array\"); }); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Inspect the source catalogue",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [],
+        "url": "https://cleansaffron.com/",
+        "description": "Fetch the public source HTML separately from Reserp. Inspect its grades table and record the capture date. [Source catalogue](https://cleansaffron.com/#grades). The live page may differ from the 14 November 2026 dataset. No credentials are sent to this host."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Source is available\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Source contains the price table\", function () { pm.expect(pm.response.text()).to.include(\"data-price-id\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
